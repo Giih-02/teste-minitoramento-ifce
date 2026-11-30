@@ -1,0 +1,18 @@
+SITE IFCE — MONITORAMENTO DE ENERGIA
+
+ARQUIVO PRINCIPAL: index.html
+
+Este é um protótipo demonstrativo em arquivo único. As imagens dos projetos solares e da planta de aterramento já estão incorporadas ao HTML; não é necessário enviar uma pasta assets.
+
+PARA TESTAR NO CELULAR OU COMPUTADOR:
+1. Abra o arquivo index.html no navegador.
+2. Use os controles do Laboratório de testes para aumentar, reduzir ou desligar o consumo simulado.
+3. Teste alertas, filtros, relatórios e exportação CSV.
+4. Para gerar PDF, toque em Exportar relatório PDF ou Salvar relatório em PDF e escolha Salvar como PDF na janela de impressão.
+
+PARA PUBLICAR NO GITHUB PAGES:
+1. No repositório, envie somente o arquivo index.html para a raiz (não precisa enviar assets).
+2. Faça o commit.
+3. Em Settings > Pages, selecione Deploy from a branch, branch main e pasta /(root), depois Save.
+
+IMPORTANTE: todos os valores de consumo e controles são simulados. O site não está conectado aos sensores ESP32 nem aos inversores solares.
