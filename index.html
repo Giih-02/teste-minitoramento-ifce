@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b1b"><meta name="description" content="Dashboard demonstrativo de monitoramento energético do laboratório-piloto de Mecatrônica/Automação do IFCE Campus Pecém.">
+<title>Energia IFCE · Laboratório-piloto</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0c1415;--panel:#142122;--panel2:#192a2a;--line:#2a4140;--text:#edf5f0;--muted:#9bb2ad;--lime:#c8e64b;--teal:#3fa9a0;--red:#ff7777;--amber:#f5c66b;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1b3835 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:11px;background:#203332;color:var(--text);padding:10px 13px}button:hover{filter:brightness(1.12)}button.primary{background:var(--lime);color:#172016;border-color:var(--lime);font-weight:750}button.danger{border-color:#814747;color:#ffb0b0;background:#382323}button.small{padding:6px 9px;font-size:12px}
+header{padding:24px clamp(16px,4vw,46px) 16px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #263938}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:14px;background:var(--lime);color:#172016;display:grid;place-items:center;font-weight:900;font-size:22px}.eyebrow{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}h1{font-size:clamp(20px,3vw,29px);margin:2px 0;font-weight:760;letter-spacing:-.04em}.sub{color:var(--muted);font-size:13px}.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.notice{margin:18px clamp(16px,4vw,46px) 0;padding:12px 15px;border:1px solid #596a2d;background:#222d1c;color:#e4f3a1;border-radius:13px;display:flex;gap:10px;align-items:center;font-size:13px}
+main{padding:20px clamp(16px,4vw,46px) 48px;max-width:1600px;margin:auto}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 12px}.section-head h2{font-size:17px;margin:0;letter-spacing:-.02em}.muted{color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,#172727,#121e1f);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.metric-label{color:var(--muted);font-size:12px}.metric-value{font-size:clamp(23px,3vw,34px);font-weight:780;letter-spacing:-.045em;margin:7px 0 3px}.metric-foot{font-size:12px;color:var(--muted)}.lime{color:var(--lime)}.teal{color:var(--teal)}.amber{color:var(--amber)}.red{color:var(--red)}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:14px;margin-top:14px}.chart-card{min-height:280px}.chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.chart-head h3,.card h3{font-size:14px;margin:0 0 5px}.chart{width:100%;height:205px;display:block;margin-top:12px}.chart svg{width:100%;height:100%;overflow:visible}.legend{display:flex;gap:14px;color:var(--muted);font-size:11px;margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lime)}select{background:#203332;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px;max-width:100%}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.room{padding:15px}.room-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.room-name{font-size:14px;font-weight:720}.tag{font-size:10px;border-radius:99px;padding:4px 8px;white-space:nowrap;background:#263b39;color:#b9d7ce}.tag.alert{background:#472727;color:#ffaaaa}.room-reading{font-size:27px;font-weight:800;letter-spacing:-.04em;margin:14px 0 2px}.unit{font-size:12px;color:var(--muted);font-weight:500}.bar{height:7px;background:#293c3b;border-radius:99px;overflow:hidden;margin:11px 0 7px}.bar span{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .3s}.bar span.over{background:var(--red)}.room-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;gap:8px}.room-controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}.room-controls button{flex:1;min-width:55px}
+.alerts{display:flex;flex-direction:column;gap:9px}.alert-item{display:flex;gap:10px;align-items:flex-start;padding:11px;border:1px solid var(--line);border-radius:12px;background:#172626}.alert-symbol{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#263b39;flex-shrink:0}.alert-item.high .alert-symbol{background:#472727}.alert-item.warn .alert-symbol{background:#3e3522}.alert-copy{flex:1;min-width:0}.alert-copy strong{display:block;font-size:12px}.alert-copy p{margin:3px 0;color:var(--muted);font-size:12px}.alert-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.alert-item.dismissed{opacity:.55}.weekly{height:190px;margin-top:12px}.weekly svg{width:100%;height:100%}.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.sim-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:15px}.sim-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sim-controls button{min-height:43px}.range-row{display:flex;align-items:center;gap:10px;margin:12px 0}.range-row input{width:100%;accent-color:var(--lime)}.report-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.report-summary{background:#0f1b1b;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;font-size:13px}.footer{color:#718984;text-align:center;font-size:11px;padding:25px}
+#toastHost{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;flex-direction:column;gap:8px;max-width:min(370px,calc(100vw - 32px));pointer-events:none}.toast{pointer-events:auto;background:#203332;border:1px solid var(--teal);border-radius:13px;padding:12px 14px;box-shadow:0 12px 40px #0007;font-size:13px;display:flex;gap:12px;align-items:flex-start}.toast button{padding:2px 7px;margin-left:auto}.toast strong{display:block}.empty{color:var(--muted);padding:16px;text-align:center;font-size:13px}
+@media(max-width:1050px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.bottom-grid{grid-template-columns:1fr}}
+@media(max-width:600px){header{padding:16px}.brand{align-items:flex-start}.mark{width:38px;height:38px;flex-shrink:0}.header-actions{width:100%}.header-actions button{flex:1}main{padding:12px 12px 32px}.notice{margin:12px 12px 0;font-size:12px}.metrics{gap:8px}.card{padding:13px;border-radius:15px}.metric-value{font-size:25px}.rooms{grid-template-columns:1fr}.room-reading{font-size:25px}.sim-grid{grid-template-columns:1fr}.chart-card{min-height:260px}.section-head{margin-top:20px}.chart{height:190px}}
+@media print{body{background:white;color:#111}.card,.alert-item{background:white;color:#111;border:1px solid #aaa;break-inside:avoid}.muted,.metric-label,.metric-foot,.room-meta,.sub{color:#555}.header-actions,.room-controls,.report-controls,#toastHost,.notice button{display:none!important}.notice{color:#333;background:#fff}.tag{border:1px solid #888;color:#111}.bar{border:1px solid #aaa}main{padding:10px}.rooms{grid-template-columns:repeat(3,1fr)}}
+
+/* Solar photovoltaic section */
+.solar-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin:12px 0}
+.solar-total{background:linear-gradient(135deg,#26351c,#142321);border:1px solid #53632d;border-radius:18px;padding:20px}
+.solar-total .big{font-size:clamp(30px,4vw,44px);font-weight:850;color:var(--lime);letter-spacing:-.05em}
+.solar-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.solar-stat{background:#172727;border:1px solid var(--line);border-radius:14px;padding:13px}
+.solar-stat strong{display:block;font-size:20px;color:var(--teal)}
+.solar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.solar-card{overflow:hidden;padding:0}
+.solar-card img{width:100%;height:160px;object-fit:cover;background:#263b39;display:block}
+.solar-card-body{padding:15px}
+.solar-card h3{font-size:15px;margin:0 0 6px}
+.solar-card .power{font-size:24px;color:var(--lime);font-weight:800;margin:8px 0}
+.solar-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.solar-meta div{background:#0f1b1b;border-radius:10px;padding:9px}
+.solar-meta small{display:block;color:var(--muted);font-size:10px}
+.solar-meta b{font-size:12px}
+.solar-note{border:1px solid #52612d;background:#202b1c;color:#e1edb1;padding:12px 14px;border-radius:13px;font-size:12px;margin:12px 0}
+.solar-gallery{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:12px}
+.solar-gallery img{width:100%;height:220px;object-fit:contain;background:#f3f3ef;border-radius:12px;border:1px solid var(--line)}
+@media(max-width:900px){.solar-grid{grid-template-columns:1fr 1fr}.solar-intro{grid-template-columns:1fr}}
+@media(max-width:600px){.solar-grid{grid-template-columns:1fr}.solar-stats{grid-template-columns:1fr 1fr}.solar-gallery{grid-template-columns:1fr}.solar-card img{height:190px}.solar-gallery img{height:190px}}
+@media print{.solar-card,.solar-total,.solar-stat{background:white;color:#111;border:1px solid #aaa}.solar-card img,.solar-gallery img{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">ϟ</div><div><div class="eyebrow">IFCE · Campus Pecém</div><h1>Monitoramento de energia</h1><div class="sub">Laboratório-piloto de Mecatrônica / Automação</div></div></div>
+ <div class="header-actions"><button id="notifyBtn">Ativar notificações</button><button id="exportBtn" class="primary">Exportar relatório PDF</button></div>
+</header>
+<div class="notice"><span>●</span><div><strong>Modo demonstração — dados 100% simulados.</strong> Nenhum sensor real está conectado. Os controles alteram apenas a simulação.</div></div>
+<main>
+ <div class="section-head"><h2>Visão geral</h2><div class="sub">Atualização automática a cada 4 segundos · <span id="lastUpdate">inicializando…</span></div></div>
+ <section class="metrics">
+  <div class="card"><div class="metric-label">Consumo instantâneo total</div><div class="metric-value lime" id="totalKw">— <span class="unit">kW</span></div><div class="metric-foot">Soma dos 3 laboratórios</div></div>
+  <div class="card"><div class="metric-label">Consumo acumulado hoje</div><div class="metric-value" id="todayKwh">— <span class="unit">kWh</span></div><div class="metric-foot" id="metaText">Meta diária simulada</div></div>
+  <div class="card"><div class="metric-label">Custo estimado do dia</div><div class="metric-value" id="todayCost">—</div><div class="metric-foot">Tarifa de referência configurável</div></div>
+  <div class="card"><div class="metric-label">Comparação com a meta</div><div class="metric-value" id="goalPct">—</div><div class="metric-foot" id="goalFoot">Meta = 75% do consumo-base</div></div>
+ </section>
+ <section class="layout">
+  <div class="card chart-card"><div class="chart-head"><div><h3>Consumo nas últimas 24 horas</h3><div class="sub">Linha de referência da meta por hora</div></div><select id="chartFilter" aria-label="Filtrar gráfico por laboratório"><option value="all">Todos os laboratórios</option><option value="0">Informática</option><option value="1">Hidráulica e Pneumática</option><option value="2">Comandos Elétricos</option></select></div><div class="chart" id="dailyChart"></div><div class="legend"><span><i class="dot"></i>Consumo simulado</span><span><i class="dot" style="background:var(--teal)"></i>Meta</span></div></div>
+  <div class="card"><div class="chart-head"><div><h3>Central de notificações</h3><div class="sub">Alertas clicáveis e dispensáveis</div></div><button id="clearAlerts" class="small">Limpar avisos</button></div><div class="alerts" id="alertsList" style="margin-top:13px"></div></div>
+ </section>
+
+ <section id="solarSystem">
+  <div class="section-head"><h2>Geração de energia solar fotovoltaica</h2><span class="tag">Projetos técnicos · ILUMISOL</span></div>
+  <div class="solar-intro">
+   <div class="solar-total">
+    <div class="eyebrow">Potência de pico documentada</div>
+    <div class="big">256,05 kWp</div>
+    <div class="sub">Soma nominal dos módulos previstos nos projetos CAR PORT, Bloco D e Bloco E. Não representa geração instantânea.</div>
+   </div>
+   <div class="solar-stats">
+    <div class="solar-stat"><strong>569</strong><span class="sub">módulos fotovoltaicos</span></div>
+    <div class="solar-stat"><strong>245 kW</strong><span class="sub">potência nominal somada dos inversores</span></div>
+    <div class="solar-stat"><strong>4</strong><span class="sub">inversores SOFAR de 60 kW + 1 de 5 kW</span></div>
+   </div>
+  </div>
+  <div class="solar-grid">
+   <article class="card solar-card">
+    <img src="assets/carport-layout.png" alt="Projeto de disposição dos módulos fotovoltaicos na cobertura do CAR PORT">
+    <div class="solar-card-body">
+     <h3>CAR PORT — planta didática</h3><div class="power">6,75 kWp</div>
+     <div class="sub">15 módulos PHONO SOLAR PS450M1-24/TH, de 450 Wp cada.</div>
+     <div class="solar-meta">
+      <div><small>Inversor</small><b>SOFAR 5KTLM-G2 · 5 kW</b></div>
+      <div><small>Orientação</small><b>Norte</b></div>
+      <div><small>MPPT A</small><b>1 string × 7 módulos</b></div>
+      <div><small>MPPT B</small><b>1 string × 8 módulos</b></div>
+     </div>
+    </div>
+   </article>
+   <article class="card solar-card">
+    <img src="assets/bloco-d-layout.png" alt="Projeto de disposição dos módulos solares na cobertura do Bloco D">
+    <div class="solar-card-body">
+     <h3>Usina solar — Bloco D</h3><div class="power">124,65 kWp</div>
+     <div class="sub">277 módulos RISEN RSM156-6-450M, de 450 Wp cada.</div>
+     <div class="solar-meta">
+      <div><small>Inversores</small><b>2 × SOFAR 60000TL</b></div>
+      <div><small>Potência CA nominal</small><b>120 kW</b></div>
+      <div><small>Inversor 1</small><b>153 módulos · Sul</b></div>
+      <div><small>Inversor 2</small><b>124 módulos · Norte</b></div>
+     </div>
+    </div>
+   </article>
+   <article class="card solar-card">
+    <img src="assets/bloco-e-layout.png" alt="Projeto de disposição dos módulos solares na cobertura do Bloco E">
+    <div class="solar-card-body">
+     <h3>Usina solar — Bloco E</h3><div class="power">124,65 kWp</div>
+     <div class="sub">277 módulos RISEN RSM156-6-450M, de 450 Wp cada.</div>
+     <div class="solar-meta">
+      <div><small>Inversores</small><b>2 × SOFAR 60000TL</b></div>
+      <div><small>Potência CA nominal</small><b>120 kW</b></div>
+      <div><small>Inversor 3</small><b>153 módulos · Norte</b></div>
+      <div><small>Inversor 4</small><b>124 módulos · Sul</b></div>
+     </div>
+    </div>
+   </article>
+  </div>
+  <div class="solar-note"><strong>Como interpretar:</strong> kWp é a potência nominal de pico dos módulos em condições padronizadas. A geração real em kWh varia conforme irradiância, temperatura, orientação, sombreamento, disponibilidade e perdas do sistema. O dashboard ainda não recebe telemetria dos inversores; por isso, não calcula geração real nem economia solar em tempo real.</div>
+  <div class="section-head"><h2>Infraestrutura elétrica e aterramento</h2><span class="sub">Referência visual do projeto enviado</span></div>
+  <div class="card">
+   <h3>Interligação de malhas e malha de aterramento</h3>
+   <div class="sub">Planta de referência apresentada para contextualizar a infraestrutura elétrica do campus.</div>
+   <div class="solar-gallery">
+    <img src="assets/planta-aterramento.jpg" alt="Planta de interligação das malhas de aterramento sobre a implantação do campus">
+    <div>
+     <p class="sub">A planta mostra a interligação das malhas associadas aos blocos e a representação da malha de aterramento. O desenho deve ser consultado junto ao projeto executivo e às especificações técnicas antes de qualquer intervenção.</p>
+     <p class="sub">A integração dessa infraestrutura ao dashboard é inicialmente documental; não há sensores de aterramento conectados ao sistema.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <div class="section-head"><h2>Ambientes monitorados</h2><span class="sub">SCT-013 · ESP32 (simulados)</span></div>
+ <section class="rooms" id="rooms"></section>
+ <section class="bottom-grid">
+  <div class="card"><div class="chart-head"><div><h3>Consumo semanal</h3><div class="sub">Exemplo de kWh por dia</div></div><span class="tag">kWh/dia</span></div><div class="weekly" id="weeklyChart"></div></div>
+  <div class="card"><h3>Configurações da demonstração</h3><div class="sub">Ajuste a tarifa e os limites para explorar o dashboard.</div><div class="range-row"><label for="tariff">Tarifa (R$/kWh)</label><input id="tariff" type="number" min="0" max="10" step=".01" value=".92" style="max-width:100px;background:#203332;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px"><button id="saveTariff" class="small">Aplicar</button></div><div class="sub">Limites de alerta padrão: Informática 8,0 kW; Hidráulica e Pneumática 6,0 kW; Comandos Elétricos 6,0 kW.</div><div class="report-controls"><button id="resetBtn">Reiniciar simulação</button><button id="downloadCsv">Baixar dados CSV</button></div></div>
+ </section>
+ <div class="section-head"><h2>Laboratório de testes</h2><span class="tag">Simulação manual</span></div>
+ <section class="card sim-grid">
+  <div><h3>Controle de uso de energia</h3><div class="sub">Selecione um laboratório e aumente, reduza ou interrompa o consumo para testar alertas e relatórios.</div><div style="margin-top:12px"><label for="simRoom" class="sub">Laboratório</label><br><select id="simRoom" style="width:100%;margin-top:5px"><option value="0">Laboratório de Informática</option><option value="1">Laboratório de Hidráulica e Pneumática</option><option value="2">Laboratório de Comandos Elétricos</option></select></div><div class="range-row"><label for="simLevel" style="white-space:nowrap">Uso manual</label><input type="range" id="simLevel" min="0" max="150" value="100"><strong id="simLevelText" class="lime">100%</strong></div><div class="sim-controls"><button id="increase">＋ Aumentar 20%</button><button id="decrease">－ Reduzir 20%</button><button id="toggleOff" class="danger">■ Desligar uso</button><button id="restore" class="primary">↻ Restaurar</button></div><div class="report-summary" id="simStatus">Simulação pronta. As mudanças não controlam equipamentos reais.</div></div>
+  <div><h3>Relatórios simulados</h3><div class="sub">Gere um resumo diário, semanal, mensal, semestral ou anual. O PDF abre a janela de impressão, onde é possível escolher “Salvar como PDF”.</div><div class="report-controls"><select id="period"><option value="diário">Diário</option><option value="semanal">Semanal</option><option value="mensal">Mensal</option><option value="semestral">Semestral</option><option value="anual">Anual</option></select><button id="generateReport" class="primary">Gerar relatório</button><button id="reportPdf">Salvar relatório em PDF</button></div><div class="report-summary" id="reportOutput">Nenhum relatório gerado nesta sessão.</div></div>
+ </section>
+ <div class="footer">Protótipo web responsivo · Preparado para futura integração HTTP/MQTT · Não usar para decisões operacionais reais.</div>
+</main>
+<div id="toastHost" aria-live="polite"></div>
+<script>
+const roomsData=[
+ {name:"Laboratório de Informática",block:"Bloco A",sensor:"ESP32-01 · SCT-013",base:6.2,limit:8},
+ {name:"Laboratório de Hidráulica e Pneumática",block:"Bloco A",sensor:"ESP32-02 · SCT-013",base:4.1,limit:6},
+ {name:"Laboratório de Comandos Elétricos",block:"Bloco A",sensor:"ESP32-03 · SCT-013",base:3.9,limit:6}
+];
+const weekly=[["Seg",412],["Ter",438],["Qua",401],["Qui",455],["Sex",389],["Sáb",168],["Dom",96]];
+const profile=h=>h<6?.18:h<8?.45:h<12?.95:h<13?.70:h<18?.90:h<22?.60:.25;
+const state=roomsData.map(r=>({...r,level:100,off:false,current:0,last:0,history:[]}));
+let tariff=.92, alerts=[], seenAlerts=new Set(), dailyKwh=0, lastTick=Date.now(), totalSimSeconds=0, reportText="", reportData=[];
+const $=id=>document.getElementById(id);
+const fmt=(n,d=1)=>Number(n).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function showToast(title,msg,id){const host=$("toastHost"),el=document.createElement("div");el.className="toast";el.innerHTML=`<div><strong>${title}</strong><span>${msg}</span></div><button aria-label="Fechar notificação">×</button>`;el.querySelector("button").onclick=()=>el.remove();host.appendChild(el);setTimeout(()=>el.remove(),6500)}
+function addAlert(level,title,message,key){if(seenAlerts.has(key))return;seenAlerts.add(key);const a={id:key,level,title,message,time:new Date()};alerts.unshift(a);alerts=alerts.slice(0,30);renderAlerts();showToast(title,message,key);if("Notification"in window&&Notification.permission==="granted"){try{new Notification(title,{body:message,tag:key})}catch(e){}}}
+function seedAlerts(){alerts=[{id:"out-hours",level:"warn",title:"Uso fora do horário de aula",message:"Exemplo: consumo detectado no Laboratório de Informática entre 22h e 06h.",time:new Date()},{id:"ac-room",level:"info",title:"Sala desocupada por 45 min",message:"Exemplo demonstrativo: ar-condicionado ligado na Sala 101 sem ocupação.",time:new Date()},{id:"weekly-low",level:"info",title:"Consumo abaixo da média semanal",message:"Exemplo: consumo diário 8% abaixo da média da semana anterior.",time:new Date()}];}
+function renderAlerts(){const host=$("alertsList");if(!alerts.length){host.innerHTML='<div class="empty">Tudo limpo. Não há avisos ativos.</div>';return}host.innerHTML=alerts.map(a=>`<div class="alert-item ${a.level==="high"?"high":a.level==="warn"?"warn":""}" data-alert="${a.id}"><div class="alert-symbol">${a.level==="high"?"!":a.level==="warn"?"△":"i"}</div><div class="alert-copy"><strong>${a.title}</strong><p>${a.message}</p><div class="sub">${a.time.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</div><div class="alert-actions"><button class="small" data-detail="${a.id}">Detalhes</button><button class="small" data-dismiss="${a.id}">Dispensar</button></div><div class="sub" id="detail-${a.id}" hidden>Origem: regra de demonstração · Nenhuma medição real associada.</div></div></div>`).join("");host.querySelectorAll("[data-dismiss]").forEach(b=>b.onclick=()=>{alerts=alerts.filter(a=>a.id!==b.dataset.dismiss);renderAlerts()});host.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>{const d=$("detail-"+b.dataset.detail);d.hidden=!d.hidden;b.textContent=d.hidden?"Detalhes":"Ocultar detalhes"});}
+function renderRooms(){const host=$("rooms");host.innerHTML=state.map((r,i)=>{const over=r.current>r.limit,pct=Math.min(150,r.current/r.limit*100);return `<article class="card room"><div class="room-top"><div><div class="room-name">${r.name}</div><div class="sub">${r.block} · ${r.sensor}</div></div><span class="tag ${over?"alert":""}">${r.off?"DESLIGADO":over?"ALERTA":"NORMAL"}</span></div><div class="room-reading ${over?"red":"lime"}">${fmt(r.current,2)} <span class="unit">kW</span></div><div class="room-meta"><span>${r.off?"Uso cortado manualmente":`Limite ${fmt(r.limit,1)} kW`}</span><span>${fmt(pct,0)}%</span></div><div class="bar"><span class="${over?"over":""}" style="width:${Math.min(100,pct)}%"></span></div><div class="room-meta"><span>Variação: ${r.current>=r.last?"+":""}${fmt(r.current-r.last,2)} kW</span><span>Uso ${r.level}%</span></div><div class="room-controls"><button class="small" data-raise="${i}">＋ 20%</button><button class="small" data-lower="${i}">－ 20%</button><button class="small ${r.off?"primary":"danger"}" data-off="${i}">${r.off?"Ligar":"Desligar"}</button></div></article>`}).join("");host.querySelectorAll("[data-raise]").forEach(b=>b.onclick=()=>adjust(+b.dataset.raise,20));host.querySelectorAll("[data-lower]").forEach(b=>b.onclick=()=>adjust(+b.dataset.lower,-20));host.querySelectorAll("[data-off]").forEach(b=>b.onclick=()=>{const i=+b.dataset.off;state[i].off=!state[i].off;syncSim();tick(true)});}
+function chartSvg(values,meta){const W=700,H=205,L=36,R=8,T=12,B=25, max=Math.max(1,...values,...meta)*1.12;const x=i=>L+i*(W-L-R)/(values.length-1),y=v=>T+(H-T-B)*(1-v/max);let line=values.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join(" ");let area=line+` L${x(values.length-1)} ${H-B} L${L} ${H-B} Z`;let m=meta.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join(" ");let grid=[0,.33,.66,1].map(p=>`<line x1="${L}" x2="${W-R}" y1="${T+(H-T-B)*p}" y2="${T+(H-T-B)*p}" stroke="#2a4140" stroke-dasharray="3 4"/>`).join("");let labels=[0,4,8,12,16,20,23].map(i=>`<text x="${x(i)}" y="${H-5}" fill="#9bb2ad" font-size="10" text-anchor="middle">${String(i).padStart(2,"0")}h</text>`).join("");return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de consumo simulado por hora">${grid}<path d="${area}" fill="#c8e64b" opacity=".12"/><path d="${m}" fill="none" stroke="#3fa9a0" stroke-width="2" stroke-dasharray="5 4"/><path d="${line}" fill="none" stroke="#c8e64b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>${labels}</svg>`}
+function renderDaily(){const sel=$("chartFilter").value,selected=sel==="all"?state:[state[+sel]];let values=Array.from({length:24},(_,h)=>selected.reduce((sum,r)=>sum+r.base*profile(h)*(h===new Date().getHours()?r.level/100:0.88),0));if(sel==="all")values=values.map(v=>v*(1+(Math.sin(v*2.1)*.06)));const meta=values.map(v=>v*.75);$("dailyChart").innerHTML=chartSvg(values,meta)}
+function renderWeekly(){const W=500,H=190,L=28,B=26,top=12,max=500,barW=32,gap=27;let bars=weekly.map(([d,v],i)=>{let h=v/max*(H-top-B),x=L+i*(barW+gap);return `<rect x="${x}" y="${H-B-h}" width="${barW}" height="${h}" rx="5" fill="${i===3?"#c8e64b":"#3fa9a0"}"/><text x="${x+barW/2}" y="${H-B-h-5}" font-size="10" fill="#edf5f0" text-anchor="middle">${v}</text><text x="${x+barW/2}" y="${H-7}" font-size="10" fill="#9bb2ad" text-anchor="middle">${d}</text>`}).join("");$("weeklyChart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico semanal de consumo">${bars}</svg>`}
+function updateMetrics(){const total=state.reduce((s,r)=>s+r.current,0);$("totalKw").innerHTML=`${fmt(total,2)} <span class="unit">kW</span>`;$("todayKwh").innerHTML=`${fmt(dailyKwh,1)} <span class="unit">kWh</span>`;$("todayCost").textContent=money(dailyKwh*tariff);const base=state.reduce((s,r)=>s+r.base,0)*24*.55;const goal=base*.75,pct=dailyKwh/goal*100;$("goalPct").textContent=`${fmt(pct,0)}%`;$("goalFoot").textContent=pct<=100?"Dentro da meta diária simulada":"Acima da meta diária simulada";$("metaText").textContent=`Meta estimada: ${fmt(goal,0)} kWh/dia`;$("lastUpdate").textContent=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+function tick(force=false){const now=Date.now(),elapsed=Math.min(10,(now-lastTick)/1000);lastTick=now;const hour=new Date().getHours();state.forEach((r,i)=>{r.last=r.current;const rand=.8+Math.random()*.55;r.current=r.off?0:r.base*profile(hour)*rand*r.level/100;r.history.push(r.current);if(r.history.length>360)r.history.shift();if(r.current>r.limit)addAlert("high",`Consumo excessivo: ${r.name}`,`${fmt(r.current,2)} kW ultrapassa o limite de ${fmt(r.limit,1)} kW.`,`over-${i}`);else seenAlerts.delete(`over-${i}`)});dailyKwh+=state.reduce((s,r)=>s+r.current,0)*elapsed/3600;totalSimSeconds+=elapsed;renderRooms();updateMetrics();renderDaily();if(force)$("simStatus").textContent="Controles aplicados. O dashboard foi atualizado com a nova condição simulada."}
+function adjust(i,delta){state[i].level=Math.max(0,Math.min(150,state[i].level+delta));if(state[i].level===0)state[i].off=true;else if(delta>0)state[i].off=false;syncSim();tick(true)}
+function syncSim(){const i=+$("simRoom").value,r=state[i];$("simLevel").value=r.off?0:r.level;$("simLevelText").textContent=(r.off?0:r.level)+"%";$("toggleOff").textContent=r.off?"▶ Ligar uso":"■ Desligar uso"}
+$("simRoom").onchange=syncSim;$("simLevel").oninput=e=>{const r=state[+$("simRoom").value];r.level=+e.target.value;r.off=r.level===0;$("simLevelText").textContent=r.level+"%";tick(true);syncSim()};
+$("increase").onclick=()=>adjust(+$("simRoom").value,20);$("decrease").onclick=()=>adjust(+$("simRoom").value,-20);$("toggleOff").onclick=()=>{const r=state[+$("simRoom").value];r.off=!r.off;if(!r.off&&r.level===0)r.level=100;syncSim();tick(true)};$("restore").onclick=()=>{const r=state[+$("simRoom").value];r.level=100;r.off=false;syncSim();tick(true)};
+$("chartFilter").onchange=renderDaily;$("clearAlerts").onclick=()=>{alerts=[];renderAlerts()};$("saveTariff").onclick=()=>{tariff=Math.max(0,Number($("tariff").value)||0);updateMetrics();showToast("Tarifa atualizada",`Nova tarifa de ${money(tariff)}/kWh aplicada.`)};
+$("notifyBtn").onclick=async()=>{if(!("Notification"in window)){showToast("Notificações indisponíveis","Este navegador não oferece notificações do sistema.");return}const p=await Notification.requestPermission();$("notifyBtn").textContent=p==="granted"?"Notificações ativadas":p==="denied"?"Permissão bloqueada":"Ativar notificações";showToast("Preferência de notificações",p==="granted"?"Avisos importantes também poderão aparecer fora da página.":"Os avisos continuarão disponíveis dentro do dashboard.")};
+function generateReport(){const period=$("period").value,scale={"diário":1,"semanal":7,"mensal":30,"semestral":182,"anual":365}[period],total=state.reduce((s,r)=>s+r.current,0),kwh=period==="diário"?dailyKwh:weekly.reduce((s,d)=>s+d[1],0)*(scale/7),cost=kwh*tariff;reportData=[{period,scale,kwh,cost,total,tariff,stamp:new Date(),rooms:state.map(r=>({name:r.name,current:r.current,level:r.level,off:r.off,limit:r.limit}))}];reportText=`RELATÓRIO ${period.toUpperCase()} — IFCE CAMPUS PECÉM\nLaboratório-piloto de Mecatrônica/Automação\nGerado em: ${new Date().toLocaleString("pt-BR")}\n\nAVISO: dados simulados para demonstração; não representam medições reais.\nConsumo instantâneo no momento: ${fmt(total,2)} kW\nConsumo estimado do período: ${fmt(kwh,2)} kWh\nTarifa aplicada: ${money(tariff)}/kWh\nCusto estimado: ${money(cost)}\n\nDETALHAMENTO POR LABORATÓRIO:\n${state.map(r=>`${r.name}: ${fmt(r.current,2)} kW | uso ${r.level}% | limite ${fmt(r.limit,1)} kW | ${r.off?"desligado":"ligado"}`).join("\n")}\n\nAlertas atualmente listados: ${alerts.length}\nObservação: relatórios semanais/mensais/semestrais/anuais são projeções demonstrativas baseadas nos dados de exemplo, não histórico persistido.`;$("reportOutput").innerHTML=`<strong>Relatório ${period} gerado</strong><p>Consumo estimado: <b>${fmt(kwh,2)} kWh</b><br>Custo estimado: <b>${money(cost)}</b><br>Potência instantânea: ${fmt(total,2)} kW</p><div class="sub">Projeção de demonstração; veja o texto completo ao exportar.</div>`;showToast("Relatório gerado",`Resumo ${period} pronto para exportação.`)}
+$("generateReport").onclick=generateReport;function printReport(){if(!reportText)generateReport();const w=window.open("","_blank");if(!w){showToast("Janela bloqueada","Permita pop-ups para abrir o relatório para impressão.");return}w.document.write(`<html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório energético IFCE</title><style>body{font:14px Arial,sans-serif;margin:36px;color:#182322}h1{font-size:22px}pre{white-space:pre-wrap;font:13px/1.7 Arial} .tag{padding:10px;background:#f0f4df;border:1px solid #b8c97c}
+/* Solar photovoltaic section */
+.solar-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin:12px 0}
+.solar-total{background:linear-gradient(135deg,#26351c,#142321);border:1px solid #53632d;border-radius:18px;padding:20px}
+.solar-total .big{font-size:clamp(30px,4vw,44px);font-weight:850;color:var(--lime);letter-spacing:-.05em}
+.solar-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.solar-stat{background:#172727;border:1px solid var(--line);border-radius:14px;padding:13px}
+.solar-stat strong{display:block;font-size:20px;color:var(--teal)}
+.solar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.solar-card{overflow:hidden;padding:0}
+.solar-card img{width:100%;height:160px;object-fit:cover;background:#263b39;display:block}
+.solar-card-body{padding:15px}
+.solar-card h3{font-size:15px;margin:0 0 6px}
+.solar-card .power{font-size:24px;color:var(--lime);font-weight:800;margin:8px 0}
+.solar-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.solar-meta div{background:#0f1b1b;border-radius:10px;padding:9px}
+.solar-meta small{display:block;color:var(--muted);font-size:10px}
+.solar-meta b{font-size:12px}
+.solar-note{border:1px solid #52612d;background:#202b1c;color:#e1edb1;padding:12px 14px;border-radius:13px;font-size:12px;margin:12px 0}
+.solar-gallery{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:12px}
+.solar-gallery img{width:100%;height:220px;object-fit:contain;background:#f3f3ef;border-radius:12px;border:1px solid var(--line)}
+@media(max-width:900px){.solar-grid{grid-template-columns:1fr 1fr}.solar-intro{grid-template-columns:1fr}}
+@media(max-width:600px){.solar-grid{grid-template-columns:1fr}.solar-stats{grid-template-columns:1fr 1fr}.solar-gallery{grid-template-columns:1fr}.solar-card img{height:190px}.solar-gallery img{height:190px}}
+@media print{.solar-card,.solar-total,.solar-stat{background:white;color:#111;border:1px solid #aaa}.solar-card img,.solar-gallery img{break-inside:avoid}}
+
+</style></head><body><h1>Relatório energético — IFCE Campus Pecém</h1><p class="tag">Dados simulados para demonstração — não representam medições reais.</p><pre>${reportText.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</pre><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);w.document.close()}
+$("exportBtn").onclick=()=>{if(!reportText)generateReport();printReport()};$("reportPdf").onclick=printReport;
+$("downloadCsv").onclick=()=>{const rows=[["Laboratório","Bloco","Sensor","Consumo kW","Limite kW","Uso %","Estado"],...state.map(r=>[r.name,r.block,r.sensor,r.current.toFixed(3),r.limit,r.level,r.off?"desligado":"ligado"])];const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download="ifce-monitoramento-simulado.csv";a.click();URL.revokeObjectURL(a.href)};
+$("resetBtn").onclick=()=>{state.forEach(r=>{r.level=100;r.off=false;r.current=0;r.last=0;r.history=[]});dailyKwh=0;alerts=[];seenAlerts.clear();seedAlerts();syncSim();renderAlerts();tick(true);showToast("Simulação reiniciada","Controles e consumo acumulado foram reiniciados.")};
+seedAlerts();renderAlerts();renderWeekly();syncSim();tick(true);setInterval(()=>tick(),4000);
+if("serviceWorker"in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
