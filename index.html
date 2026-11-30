@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b1b"><meta name="description" content="Dashboard demonstrativo e interativo de monitoramento energético do IFCE Campus Pecém, com simulação local e projetos fotovoltaicos.">
-<title>IFCE Pecém · Monitoramento de Energia (Modo Teste)</title>
+<title>Monitoramento de Energia · IFCE Pecém (Modo Simulador)</title>
 
 <style>
 :root{--bg:#07110e;--panel:#101c19;--panel2:#16251f;--line:#24392f;--text:#eef6f0;--muted:#8fa89c;--lime:#7fd48a;--teal:#3fb7a0;--red:#ff7777;--amber:#f5c66b;--radius:18px}
@@ -71,10 +71,28 @@ body{background:radial-gradient(ellipse at 75% -10%,#12402a 0,transparent 45%),v
 @media(max-width:1050px){.solar-grid{grid-template-columns:1fr 1fr}.infra{grid-template-columns:1fr}}
 @media(max-width:800px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:10px;gap:4px;align-items:center}.side .logo,.side small,.side .sim{display:none}.side a{white-space:nowrap;padding:8px 12px}}
 @media(max-width:600px){.solar-grid{grid-template-columns:1fr}.hero img{height:200px}}
+
+.pg[hidden]{display:none}.side a.subl{font-size:12px;padding:6px 12px 6px 22px}.side{overflow-y:auto}
+.phero{margin:20px clamp(16px,4vw,46px) 0;padding:clamp(22px,4vw,44px);border-radius:24px;border:1px solid var(--line)}
+.phero h2{font-size:clamp(24px,4.5vw,42px);letter-spacing:-.04em;margin:6px 0;line-height:1.1}.phero p{max-width:760px;color:#c9ddd2;font-size:clamp(14px,1.6vw,17px)}
+.h-imp{background:linear-gradient(135deg,#143d2a,#0d1d1a 60%,#1b3835)}.h-emp{background:linear-gradient(135deg,#1c2c4a,#0d1a22 60%,#143d3a);border-color:#2c4a6e}.h-res{background:linear-gradient(135deg,#4a3a14,#17201a 60%,#14352a);border-color:#6b5a2a}
+.g3,.g4,.g2{display:grid;gap:13px;margin:14px 0}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ico{font-size:28px;display:block;margin-bottom:6px}.card h3 .ico{display:inline;font-size:20px;margin-right:6px}
+.steps{counter-reset:s}.steps .card{position:relative;padding-top:38px}.steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:10px;left:14px;width:24px;height:24px;border-radius:50%;background:var(--lime);color:#07210f;font-weight:800;display:grid;place-items:center;font-size:13px}
+.pos li,.tips li{margin:6px 0}.card ul{padding-left:18px;margin:8px 0 0;color:#c9ddd2;font-size:13.5px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.cta a{text-decoration:none}.btnlink{display:inline-block;padding:10px 15px;border-radius:11px;border:1px solid var(--line);background:#203332;color:var(--text);font-size:14px}.btnlink.primary{background:var(--lime);color:#07210f;border-color:var(--lime);font-weight:750}
+.hbar{display:grid;grid-template-columns:minmax(90px,170px) 1fr 62px;gap:10px;align-items:center;margin:9px 0;font-size:13px}.hbar .bar{margin:0;height:11px}.hbar b{text-align:right}
+.itm{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}.itm:last-child{border:0}.itm.off{opacity:.5}.itm .nm{font-weight:650;font-size:14px}.itm .bar{grid-column:1/-1;margin:0}.ctl{display:flex;gap:5px}.ctl button{padding:6px 10px;min-width:38px}
+.sl{display:grid;gap:4px;margin:12px 0}.sl label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.sl input{width:100%;accent-color:var(--lime)}
+.stt{font-weight:800}.stt.ok{color:var(--lime)}.stt.bad{color:var(--red)}
+.logc{max-height:230px;overflow:auto;display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.sm{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1050px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.sm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.hbar{grid-template-columns:90px 1fr 54px;font-size:12px}.phero{margin:12px}.sm{gap:8px}.side a.subl{padding:8px 12px}}
 </style>
 </head>
 <body>
-<div class="app"><aside class="side"><div class="logo">IFCE<i>●</i>Energia</div><small>Menu</small><a href="#top" class="on">Visão geral</a><a href="#ambientes">Ambientes</a><a href="#solarSystem">Energia solar</a><a href="#infra">Infraestrutura</a><a href="#lab">Laboratório de testes</a><div class="sim">Modo demonstração<br>Dados simulados</div></aside><div class="content"><header>
+<div class="app"><aside class="side"><div class="logo">IFCE<i>●</i>Energia</div><small>Projeto</small><a href="#ifce" data-p="ifce">Campus IFCE</a><a href="#solarSystem" class="subl">↳ Energia solar</a><a href="#infra" class="subl">↳ Infraestrutura</a><a href="#lab" class="subl">↳ Laboratório de testes</a><small>Aprenda e simule</small><a href="#importancia" data-p="importancia">Por que monitorar</a><a href="#empresa" data-p="empresa">Empresa (modelo)</a><a href="#residencia" data-p="residencia">Residência (modelo)</a><div class="sim">Modo demonstração<br>Dados simulados</div></aside><div class="content"><div id="pg-ifce" class="pg"><header>
  <div class="brand"><div class="mark">ϟ</div><div><div class="eyebrow">IFCE · Campus Pecém</div><h1>Monitoramento de energia</h1><div class="sub">Laboratório-piloto de Mecatrônica / Automação</div></div></div>
  <div class="header-actions"><button id="pauseBtn">⏸ Pausar simulação</button><button id="notifyBtn">Ativar notificações</button><button id="exportBtn" class="primary">Exportar relatório PDF</button></div>
 </header>
@@ -117,7 +135,40 @@ body{background:radial-gradient(ellipse at 75% -10%,#12402a 0,transparent 45%),v
   <div><h3>Relatórios simulados</h3><div class="sub">Gere um resumo diário, semanal, mensal, semestral ou anual. O PDF abre a janela de impressão, onde é possível escolher “Salvar como PDF”.</div><div class="report-controls"><select id="period"><option value="diário">Diário</option><option value="semanal">Semanal</option><option value="mensal">Mensal</option><option value="semestral">Semestral</option><option value="anual">Anual</option></select><button id="generateReport" class="primary">Gerar relatório</button><button id="reportPdf">Salvar relatório em PDF</button></div><div class="report-summary" id="reportOutput">Nenhum relatório gerado nesta sessão.</div></div>
  </section>
  <div class="footer">Protótipo web responsivo · Preparado para futura integração HTTP/MQTT · Não usar para decisões operacionais reais.</div>
-</main></div></div><div id="lightbox"><img alt=""></div>
+</main></div><div id="pg-importancia" class="pg" hidden><div class="phero h-imp"><div class="eyebrow">Por que monitorar</div><h2>O que não se mede, não se economiza.</h2><p>Monitorar energia em tempo real transforma a conta de luz — antes uma surpresa no fim do mês — em informação que você usa todos os dias para decidir, prevenir e economizar.</p><div class="cta"><a class="btnlink primary" href="#empresa">Ver modelo empresarial</a><a class="btnlink" href="#residencia">Ver modelo residencial</a></div></div><main>
+<div class="section-head"><h2>Pontos positivos do monitoramento</h2></div><div class="g4">
+<div class="card"><span class="ico">💰</span><h3>Economia financeira</h3><div class="sub">Programas de eficiência costumam relatar reduções na faixa de 5% a 20% quando o consumo passa a ser visível e acompanhado.</div></div>
+<div class="card"><span class="ico">🚨</span><h3>Alertas imediatos</h3><div class="sub">Picos, equipamentos esquecidos ligados e uso fora do horário são detectados na hora, não só na fatura.</div></div>
+<div class="card"><span class="ico">🔧</span><h3>Manutenção preditiva</h3><div class="sub">Aumento gradual de consumo de um motor, compressor ou ar-condicionado pode indicar desgaste antes da falha.</div></div>
+<div class="card"><span class="ico">🌱</span><h3>Sustentabilidade</h3><div class="sub">Menos energia desperdiçada significa menos emissões e melhor aproveitamento da geração solar própria.</div></div>
+<div class="card"><span class="ico">📊</span><h3>Decisões com dados</h3><div class="sub">Relatórios diários a anuais mostram quais ambientes consomem mais e se as ações adotadas funcionaram.</div></div>
+<div class="card"><span class="ico">⚡</span><h3>Controle de demanda</h3><div class="sub">Evitar picos de potência ajuda a prevenir sobrecarga de circuitos e, em contratos com demanda, multas.</div></div>
+<div class="card"><span class="ico">☀️</span><h3>Integração com solar</h3><div class="sub">Comparar geração e consumo mostra quanto da energia da usina é realmente aproveitada.</div></div>
+<div class="card"><span class="ico">🎓</span><h3>Educação e cultura</h3><div class="sub">Ver o consumo muda hábitos. Em escolas, vira ferramenta pedagógica de eficiência energética.</div></div></div>
+<div class="section-head"><h2>Como funciona</h2></div><div class="g4 steps">
+<div class="card"><h3>Medição</h3><div class="sub">Sensores de corrente (como o SCT-013) medem o consumo de cada circuito ou ambiente.</div></div>
+<div class="card"><h3>Coleta</h3><div class="sub">Um microcontrolador (ESP32) lê os sensores e envia os dados por Wi-Fi via HTTP ou MQTT.</div></div>
+<div class="card"><h3>Dashboard</h3><div class="sub">Os dados viram gráficos, indicadores e relatórios, no computador ou no celular.</div></div>
+<div class="card"><h3>Ação</h3><div class="sub">Alertas avisam quando o limite é ultrapassado e permitem corrigir o problema rapidamente.</div></div></div>
+<div class="g2"><div class="card"><h3>🧮 Calculadora de economia</h3><div class="sub">Valores ilustrativos: informe sua conta mensal e veja o potencial.</div>
+<div class="sl"><label>Conta mensal <b id="cb">R$ 800</b></label><input id="cbi" type="range" min="100" max="20000" step="50" value="800"></div>
+<div class="sl"><label>Redução estimada <b id="cp">10%</b></label><input id="cpi" type="range" min="3" max="25" value="10"></div>
+<div class="metric-value lime" id="cr">—</div><div class="metric-foot">economia estimada por ano</div></div>
+<div class="card"><h3>✅ Boas práticas</h3><ul><li>Defina um limite de potência e de custo para cada ambiente.</li><li>Revise o relatório semanal e procure consumo fora do horário.</li><li>Troque equipamentos antigos por modelos eficientes (Selo Procel A).</li><li>Use iluminação LED e sensores de presença.</li><li>Programe ar-condicionado e desligue o que não está em uso.</li><li>Teste os alertas no simulador antes de instalar sensores reais.</li></ul></div></div>
+<div class="card"><h3>Teste na prática</h3><div class="sub">As páginas Empresa e Residência têm simuladores: ligue equipamentos, aumente o consumo e veja os alertas de gasto excedido dispararem.</div></div></main></div><div id="pg-empresa" class="pg" hidden><div class="phero h-emp"><div class="eyebrow">Modelo empresarial · empresa fictícia</div><h2>Solaris Alimentos Ltda.</h2><p>Indústria de alimentos com linha de produção, câmaras frias e escritórios. Veja onde a energia é gasta e teste alertas de excesso no simulador.</p></div><main>
+<div class="g4"><div class="card"><div class="metric-label">Funcionários</div><div class="metric-value">86</div></div><div class="card"><div class="metric-label">Operação</div><div class="metric-value">16 h<span class="unit">/dia</span></div></div><div class="card"><div class="metric-label">Contrato</div><div class="metric-value">Grupo A</div></div><div class="card"><div class="metric-label">Meta</div><div class="metric-value lime">−12%</div></div></div>
+<div class="section-head"><h2>Onde a empresa mais gasta energia</h2><span class="sub">Participação no consumo mensal (atualiza com o simulador)</span></div><div class="card" id="empRank"></div>
+<div class="g3"><div class="card"><h3><span class="ico">🧊</span>Câmaras frias</h3><div class="sub">Vedação de portas, descongelamento e setpoint correto reduzem muito o consumo.</div></div><div class="card"><h3><span class="ico">🏭</span>Compressores</h3><div class="sub">Vazamentos de ar comprimido são desperdício constante. Monitore a corrente em vazio.</div></div><div class="card"><h3><span class="ico">❄️</span>Climatização</h3><div class="sub">Escritórios com ar-condicionado ligado sem ocupação são alvo fácil de economia.</div></div></div>
+<div class="section-head"><h2>Simulador da empresa</h2><span class="tag">Modo simulador</span></div><p class="sub" style="margin:0 0 10px">Ligue/desligue setores, aumente o consumo em passos de 25% e ajuste os limites. Alertas disparam quando a demanda ou o custo mensal passam do limite.</p><div id="simEmp"></div></main></div><div id="pg-residencia" class="pg" hidden><div class="phero h-res"><div class="eyebrow">Modelo residencial</div><h2>Casa Família Almeida</h2><p>Casa com 4 pessoas. Descubra quais cômodos e eletrodomésticos mais pesam na conta e teste o que acontece quando muitos equipamentos ligam ao mesmo tempo.</p></div><main>
+<div class="section-head"><h2>Cômodos que mais gastam</h2><span class="sub">Participação no consumo mensal (atualiza com o simulador)</span></div><div class="card" id="resRank"></div>
+<div class="section-head"><h2>Sugestões de eletrodomésticos e hábitos</h2></div><div class="g3">
+<div class="card"><h3><span class="ico">🚿</span>Chuveiro elétrico</h3><div class="sub">Costuma ser um dos maiores vilões. Banhos mais curtos, modo verão e aquecimento solar ou a gás reduzem o gasto.</div></div>
+<div class="card"><h3><span class="ico">❄️</span>Ar-condicionado inverter</h3><div class="sub">Modelos inverter com Selo Procel A consomem bem menos. Use 23–24 °C e mantenha filtros limpos.</div></div>
+<div class="card"><h3><span class="ico">🧊</span>Geladeira eficiente</h3><div class="sub">Fica ligada 24 h. Prefira modelos frost free classe A e confira a vedação da porta.</div></div>
+<div class="card"><h3><span class="ico">💡</span>Iluminação LED</h3><div class="sub">Gasta uma fração de uma lâmpada incandescente e dura muito mais.</div></div>
+<div class="card"><h3><span class="ico">🔌</span>Standby</h3><div class="sub">TV, console e carregadores ligados na tomada consomem mesmo sem uso. Use réguas com chave.</div></div>
+<div class="card"><h3><span class="ico">🧺</span>Máquina de lavar</h3><div class="sub">Lave com carga cheia e evite ferro e secadora elétrica nos horários de pico.</div></div></div>
+<div class="section-head"><h2>Simulador residencial</h2><span class="tag">Modo simulador</span></div><p class="sub" style="margin:0 0 10px">Ligue vários equipamentos ao mesmo tempo para provocar um pico de demanda e teste o orçamento mensal.</p><div id="simRes"></div></main></div><div class="footer">Protótipo web responsivo · dados 100% simulados · IFCE Campus Pecém</div></div></div><div id="lightbox"><img alt=""></div>
 <div id="toastHost" aria-live="polite"></div>
 <script>
 const roomsData=[
@@ -166,5 +217,42 @@ $("pauseBtn").onclick=()=>{paused=!paused;lastTick=Date.now();$("pauseBtn").text
 const _t=tick;tick=function(f){_t(f);const v=220*(1+(Math.random()-.5)*.04);$("voltVal").textContent=fmt(v,0)+" V";$("gauge").style.setProperty("--v",Math.min(100,v/250*100))};
 const lb=$("lightbox");document.querySelectorAll(".zoom").forEach(i=>i.onclick=()=>{lb.firstChild.src=i.src;lb.style.display="flex"});lb.onclick=()=>lb.style.display="none";
 tick(true);
+</script>
+
+<script>
+const PAGES=["ifce","importancia","empresa","residencia"];
+function route(){const h=location.hash.slice(1)||"ifce",pg=PAGES.includes(h)?h:"ifce";
+PAGES.forEach(p=>document.getElementById("pg-"+p).hidden=p!==pg);
+document.querySelectorAll(".side a[data-p]").forEach(a=>a.classList.toggle("on",a.dataset.p===pg));
+const el=!PAGES.includes(h)&&document.getElementById(h);
+if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth"}),40);else window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+const R$=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+function calc(){const b=+cbi.value,p=+cpi.value;cb.textContent=R$(b);cp.textContent=p+"%";cr.textContent=R$(b*p/100*12)}
+cbi.oninput=cpi.oninput=calc;calc();
+function mkSim(id,rankId,cfg){
+const root=document.getElementById(id),S=cfg.items.map(i=>({...i,on:i.on!==false,m:100}));
+let lim=cfg.limit,bud=cfg.budget,tar=.92,fl={},log=[],jit=1;
+const q=x=>document.getElementById(id+"-"+x);
+root.innerHTML=`<div class="metrics sm"><div class="card"><div class="metric-label">Demanda instantânea</div><div class="metric-value" id="${id}-kw"></div><div class="metric-foot">Limite <span id="${id}-l"></span></div></div><div class="card"><div class="metric-label">Consumo estimado/mês</div><div class="metric-value" id="${id}-kwh"></div><div class="metric-foot">projeção com horas de uso</div></div><div class="card"><div class="metric-label">Custo estimado/mês</div><div class="metric-value" id="${id}-c"></div><div class="metric-foot">Orçamento <span id="${id}-b"></span></div></div><div class="card"><div class="metric-label">Situação</div><div class="metric-value stt" id="${id}-s"></div><div class="metric-foot" id="${id}-sf"></div></div></div>
+<div class="layout"><div class="card"><h3>Equipamentos e setores</h3><div id="${id}-list"></div></div><div class="card"><h3>Limites e alertas</h3><div class="sl"><label>Limite de demanda <b id="${id}-lv"></b></label><input id="${id}-li" type="range" min="${cfg.lmin}" max="${cfg.lmax}" step="${cfg.lstep}" value="${lim}"></div><div class="sl"><label>Orçamento mensal <b id="${id}-bv"></b></label><input id="${id}-bi" type="range" min="${cfg.bmin}" max="${cfg.bmax}" step="${cfg.bstep}" value="${bud}"></div><div class="report-controls"><button class="danger" id="${id}-peak">⚡ Simular pico</button><button id="${id}-rst">Restaurar</button></div><h3 style="margin-top:16px">Central de alertas</h3><div class="logc" id="${id}-log"><div class="empty">Sem alertas.</div></div></div></div>`;
+function flag(k,on,lv,t,m){if(on&&!fl[k]){log.unshift({lv,t,m,h:new Date().toLocaleTimeString("pt-BR")});showToast(t,m)}else if(!on&&fl[k]){log.unshift({lv:"ok",t:"Normalizado",m:t,h:new Date().toLocaleTimeString("pt-BR")})}fl[k]=on}
+function draw(){const kw=S.reduce((a,i)=>a+(i.on?i.kw*i.m/100:0),0)*jit,kwh=S.reduce((a,i)=>a+(i.on?i.kw*i.m/100*i.h*30:0),0),cost=kwh*tar;
+q("kw").innerHTML=kw.toFixed(2).replace(".",",")+' <span class="unit">kW</span>';q("l").textContent=lim+" kW";q("kwh").innerHTML=Math.round(kwh).toLocaleString("pt-BR")+' <span class="unit">kWh</span>';q("c").textContent=R$(cost);q("b").textContent=R$(bud);
+q("lv").textContent=lim+" kW";q("bv").textContent=R$(bud);
+const o1=kw>lim,o2=cost>bud;flag("d",o1,"high","Demanda acima do limite",`${kw.toFixed(1)} kW > ${lim} kW em ${cfg.name}.`);flag("c",o2,"warn","Orçamento mensal excedido",`Projeção de ${R$(cost)} supera ${R$(bud)}.`);
+const st=q("s");st.textContent=o1||o2?"ALERTA":"NORMAL";st.className="metric-value stt "+(o1||o2?"bad":"ok");q("sf").textContent=o1?"Demanda excedida":o2?"Custo excedido":"Dentro dos limites";
+q("list").innerHTML=S.map((i,n)=>{const sh=kwh?(i.on?i.kw*i.m/100*i.h*30:0)/kwh*100:0;return `<div class="itm ${i.on?"":"off"}"><div><div class="nm">${i.ic} ${i.n}</div><div class="sub">${i.kw} kW · ${i.h} h/dia · ${i.m}% · ${sh.toFixed(0)}% do total</div></div><div class="ctl"><button data-a="m${n}">−</button><button data-a="p${n}">+</button><button data-a="t${n}" class="${i.on?"":"primary"}">${i.on?"Desligar":"Ligar"}</button></div><div class="bar"><span class="${sh>30?"over":""}" style="width:${Math.min(100,sh*2)}%"></span></div></div>`}).join("");
+q("log").innerHTML=log.length?log.slice(0,10).map(a=>`<div class="alert-item ${a.lv==="high"?"high":a.lv==="warn"?"warn":""}"><div class="alert-symbol">${a.lv==="ok"?"✓":a.lv==="high"?"!":"△"}</div><div class="alert-copy"><strong>${a.t}</strong><p>${a.m}</p><span class="sub">${a.h}</span></div></div>`).join(""):'<div class="empty">Sem alertas.</div>';
+const g={};S.forEach(i=>g[i.g]=(g[i.g]||0)+(i.on?i.kw*i.m/100*i.h*30:0));const tot=Object.values(g).reduce((a,b)=>a+b,0)||1;
+document.getElementById(rankId).innerHTML=Object.entries(g).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hbar"><span>${k}</span><div class="bar"><span class="${v/tot>.3?"over":""}" style="width:${v/tot*100}%"></span></div><b>${(v/tot*100).toFixed(0)}%</b></div>`).join("")}
+q("list").onclick=e=>{const a=e.target.dataset.a;if(!a)return;const n=+a.slice(1),i=S[n];if(a[0]==="t")i.on=!i.on;else{i.on=true;i.m=Math.max(25,Math.min(300,i.m+(a[0]==="p"?25:-25)))}draw()};
+q("li").oninput=e=>{lim=+e.target.value;draw()};q("bi").oninput=e=>{bud=+e.target.value;draw()};
+q("peak").onclick=()=>{S.forEach(i=>{i.on=true;i.m=Math.max(i.m,125)});draw()};q("rst").onclick=()=>{S.forEach((i,n)=>{i.on=cfg.items[n].on!==false;i.m=100});lim=cfg.limit;bud=cfg.budget;q("li").value=lim;q("bi").value=bud;draw()};
+setInterval(()=>{jit=.96+Math.random()*.08;draw()},4000);draw()}
+mkSim("simEmp","empRank",{name:"Solaris Alimentos",limit:70,lmin:20,lmax:150,lstep:1,budget:42000,bmin:10000,bmax:90000,bstep:500,items:[
+{n:"Linha de produção e envase",g:"Produção",ic:"🏭",kw:24,h:16},{n:"Câmaras frias",g:"Refrigeração",ic:"🧊",kw:16,h:24},{n:"Compressores de ar",g:"Utilidades",ic:"🌀",kw:9,h:14},{n:"Climatização dos escritórios",g:"Escritórios",ic:"❄️",kw:10,h:10},{n:"Iluminação geral",g:"Iluminação",ic:"💡",kw:6,h:14},{n:"Servidores e TI",g:"Escritórios",ic:"🖥️",kw:4,h:24},{n:"Refeitório e cozinha",g:"Refeitório",ic:"🍽️",kw:7,h:6}]});
+mkSim("simRes","resRank",{name:"Casa Almeida",limit:9,lmin:2,lmax:20,lstep:.5,budget:450,bmin:80,bmax:1500,bstep:10,items:[
+{n:"Chuveiro elétrico",g:"Banheiro",ic:"🚿",kw:5.5,h:1.2},{n:"Ar-condicionado (sala)",g:"Sala",ic:"❄️",kw:1.2,h:6},{n:"Ar-condicionado (quarto)",g:"Quartos",ic:"🛏️",kw:1.1,h:8},{n:"Geladeira",g:"Cozinha",ic:"🧊",kw:.15,h:24},{n:"Micro-ondas",g:"Cozinha",ic:"🍲",kw:1.2,h:.5,on:false},{n:"Máquina de lavar",g:"Lavanderia",ic:"🧺",kw:.5,h:1.5,on:false},{n:"Ferro de passar",g:"Lavanderia",ic:"👔",kw:1.0,h:.7,on:false},{n:"TV e eletrônicos",g:"Sala",ic:"📺",kw:.3,h:6},{n:"Iluminação LED",g:"Geral",ic:"💡",kw:.2,h:6}]});
 </script>
 </body></html>
